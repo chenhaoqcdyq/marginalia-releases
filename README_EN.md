@@ -1,24 +1,46 @@
 # Marginalia
 
-> **Read papers with an AI research assistant who actually remembers what you've read.**
+> **Read papers with Claude Code or Codex as an AI research assistant that actually remembers what you've read.**
 
-Marginalia embeds Claude Code into a macOS PDF reader where it plays two
-roles at the same time:
+Marginalia connects Claude Code or OpenAI Codex to a macOS PDF reader, where
+the selected agent plays two roles at the same time:
 
-- 📖 **Reading partner** — Claude knows which paper you're on, what you just
+- 📖 **Reading partner** — the agent knows which paper you're on, what you just
   selected, every highlight you've made, and every prior chat about it.
   Ask "explain this notation", "summarize §3", "is this claim novel?" —
   **zero copy-paste, zero context-reset**.
-- 📚 **Library librarian** — an `Ask Claude` tab lets Claude see your **whole
+- 📚 **Library librarian** — library chat lets the agent see your **whole
   library**. Ask "which paper used contrastive loss?", "compare these three
-  diffusion methods", "find me everything about MoE" — Claude's built-in
-  `Read` / `Glob` / `Grep` search across your library + MinerU-parsed full
+  diffusion methods", "find me everything about MoE" — the agent's built-in
+  tools search across your library + MinerU-parsed full
   text. No MCP server, no custom tools.
 - 🖍 **Notes stay local** — 7-color highlights with inline notes, per-paper
-  Claude session history, one-click zip backup. **Everything lives on your
+  AI session history, one-click zip backup. **Everything lives on your
   disk**, not a cloud silo.
 
-[**⬇ Download v0.6.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+[**⬇ Download v0.8.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+
+---
+
+## 🆕 News — v0.8.0 (2026-07-15)
+
+Adds **Claude Code / OpenAI Codex dual chat backends**, plus better Library
+sorting and safer HuggingFace Trending dates.
+[Full release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.8.0)
+
+- 🤖 **Choose your backend** in Settings → Chat backend. Claude and Codex both
+  work for per-paper conversations and library chat; Codex models are configurable.
+- 🧰 **Native Codex stream rendering** maps `codex exec --json` agent messages,
+  reasoning, commands, file changes, MCP calls, and web searches into the chat UI.
+- 🕘 **Full Codex history support**: thread resume, history list, and cross-session
+  search over `~/.codex/sessions`, with Claude/Codex session keys kept separate.
+- 📄 **Automatic paper context**: per-paper `AGENTS.md` plus prompt injection gives
+  Codex the paper metadata, current PDF selection, and full-text locations.
+- 📚 **Two Library sort modes**: newest-added or newest-published, persisted across
+  launches. New arXiv/HF imports store exact publication dates; old arXiv rows can
+  infer their publication month from the id.
+- 🤗 **Trending date guard**: every opening starts on today, future dates are
+  blocked, and Daily/Weekly/Monthly requests never extend past today.
 
 ---
 
@@ -170,7 +192,10 @@ caching, instant paper opens.
 
 ## Overview
 
-**Marginalia** is a macOS desktop application: PDF on the left, **embedded Claude Code** on the right. Your text selections, the paper's full content, and per-paper conversation history are automatically injected into Claude's context. No copying, no window switching, no re-explaining your context.
+**Marginalia** is a macOS desktop application: PDF on the left, real Claude
+Code or OpenAI Codex on the right. Your selections, the paper's full content,
+and per-paper history are injected into the active agent's context. No copying,
+no window switching, no re-explaining your context.
 
 The name nods to the scholarly tradition of writing notes **in the margins of a book** — we automate, scale, and route those notes into a live AI conversation.
 
@@ -184,13 +209,14 @@ The name nods to the scholarly tradition of writing notes **in the margins of a 
 - Folder-organized (V2A, video, …) with expandable tree in the sidebar
 - One-click import: local PDF / arXiv ID / PDF URL / BibTeX paste
 - Live MinerU parse status per row
+- Sort by newest added or newest published
 - Right-click for archive / rename / delete
 
 ### Discovery — HuggingFace Daily Papers
 ![Trending](screenshots/02-trending.png)
 
 - **Daily / Weekly / Monthly** range tabs, **Top / Hot / Newest** sort
-- ◀ ▶ date browser for any past day's papers
+- ◀ ▶ date browser for today and past dates (future dates are blocked)
 - Submitter avatars (click → HF profile), 💬 discussion deep-links,
   click-to-zoom thumbnail lightbox, click-to-filter keyword chips
 - **Per-day cache shared across ranges**: after a Monthly fetch, switching
@@ -201,21 +227,22 @@ The name nods to the scholarly tradition of writing notes **in the margins of a 
 - Optional **HuggingFace token** in Settings to enter HF's polite pool
   and dodge the Monthly rate-limit risk
 
-### Reader — PDF + Claude Code side by side
+### Reader — PDF + AI agent side by side
 ![Reader](screenshots/03-reader.png)
 
 - Continuous-scroll PDF with pinch-to-zoom and persistent text-selection highlight
-- The **real** Claude Code on the right (not an API wrapper)
-- Claude auto-sees which paper you're reading and what you've selected
+- Real Claude Code or `codex exec` on the right (not an API wrapper)
+- The active agent sees which paper you're reading and what you've selected
 - **Preview panel**: renders markdown + KaTeX formulas (which the terminal can't)
-- `+ New` / `History` buttons manage multiple Claude conversations per paper
+- `+ New` / `History` / `Search` manage multiple Claude or Codex conversations
 
 ---
 
 ## Features
 
-- ✅ **Three-pane reader**: folder sidebar · PDF viewer · Claude Code terminal
-- ✅ **Library**: SQLite-backed with folders, archived/tentative state, recent view
+- ✅ **Three-pane reader**: folder sidebar · PDF viewer · Claude Code / Codex chat
+- ✅ **Library**: SQLite-backed with folders, archived/tentative state, recent view,
+  and newest-added / newest-published sorting
 - ✅ **Paper sources**:
   - Local PDF upload
   - arXiv ID / URL
@@ -225,12 +252,14 @@ The name nods to the scholarly tradition of writing notes **in the margins of a 
     arXiv search; per-query result cache so switching tabs is instant
   - 🤗 HuggingFace Daily Papers (Daily / Weekly / Monthly + multiple sorts)
 - ✅ **PDF viewer**: continuous scroll · pinch-to-zoom (WebKit gestures) · page virtualization (100-page papers don't blow up memory) · **persistent text-selection highlight** (CSS Custom Highlight API — stays visible after you click Claude)
-- ✅ **Per-paper Claude sessions**: `claude -c` to continue · `+ New` for a fresh session · `History ▾` to resume any past conversation with full transcript
+- ✅ **Per-paper AI sessions**: Claude and Codex both support resume, new sessions,
+  history restore, and cross-session search
 - ✅ **Markdown + KaTeX preview pane**: renders formulas in-place, instead of you reading `$$\sum$$` literally
 - ✅ **MinerU integration** (optional, opt-in): cloud-parses PDFs into structured markdown with LaTeX formulas + extracted figures, runs in background
-- ✅ **Selection → Claude auto-injection**: highlight on PDF → file write → `UserPromptSubmit` hook injects it into the next prompt, no copy-paste
-- ✅ **Library export / import**: one-button .zip backup including PDFs, MinerU output, and Claude jsonl session files
-- ✅ **Settings dialog**: API keys (MinerU / Semantic Scholar / HuggingFace),
+- ✅ **Selection → AI auto-injection**: highlight on PDF → the next Claude or Codex
+  prompt automatically receives the current paper and selection context
+- ✅ **Library export / import**: one-button .zip backup including PDFs, MinerU output, and metadata
+- ✅ **Settings dialog**: chat backend / Codex model, API keys (MinerU / Semantic Scholar / HuggingFace),
   Claude pane theme (6 presets), PDF render sharpness, PDF render mode
   (modern / legacy compat), manual proxy override, network diagnostics
   (card grid with status dots), backup/restore
@@ -243,7 +272,9 @@ The name nods to the scholarly tradition of writing notes **in the margins of a 
 ## Requirements
 
 - **macOS** (Apple Silicon or Intel)
-- **Claude Code CLI** installed and on `PATH` — see [docs.claude.com/claude-code](https://docs.claude.com/claude-code)
+- Install and sign in to at least one CLI:
+  - **Claude Code CLI** (default): [docs.claude.com/claude-code](https://docs.claude.com/claude-code)
+  - **OpenAI Codex CLI**: install it, then run `codex login`
 - (optional) MinerU API key — sign up at [mineru.net](https://mineru.net/)
 - (optional) Semantic Scholar API key — apply at [semanticscholar.org/product/api](https://www.semanticscholar.org/product/api#api-key-form)
 
@@ -280,6 +311,7 @@ Then double-click as normal.
 ### 4. Configure
 
 Launch the app → click ⚙ at top-right →
+- Choose Claude or Codex under **Chat backend** (`codex login` first for Codex)
 - (recommended) Paste your MinerU API key + tick "Enable MinerU auto-parse on import"
 - (recommended) Paste your Semantic Scholar API key (avoids anonymous rate limits)
 - Close settings — you're set.
@@ -289,7 +321,8 @@ Launch the app → click ⚙ at top-right →
 ## Notes & gotchas
 
 - **Library data** lives at `~/.alphaxiv++/` (legacy path; will migrate to `~/.marginalia/` in v1.0). To back up, copy that directory or use Settings → Backup → Export Library.
-- **Claude conversation history** lives at `~/.claude/projects/<encoded-cwd>/*.jsonl`, managed by Claude Code itself — moves with the app.
+- **Conversation history** is managed by each CLI: Claude under
+  `~/.claude/projects/`, Codex under `~/.codex/sessions/`.
 - **First MinerU parse** runs 30 s – a few minutes per paper in background, non-blocking; progress toasts appear in the bottom-right.
 
 ---
@@ -297,9 +330,9 @@ Launch the app → click ⚙ at top-right →
 ## Verify download
 
 ```bash
-shasum -a 256 Marginalia_0.6.0_universal.dmg
+shasum -a 256 Marginalia_0.8.0_universal.dmg
 # expected:
-# 00bbbd02570971f1886bb140a5cddcfbaf0e52655f8fcaae8bc9a1619b204c9f
+# 12caef03064f80de2e929707db08b1278a76830d76e9b36561276165f2d89923
 ```
 
 ---

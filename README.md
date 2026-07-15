@@ -1,20 +1,42 @@
 # Marginalia
 
-> **读论文，让 Claude 当你的研究助理 —— 帮你读，也帮你管。**
+> **读论文，让 Claude Code 或 Codex 当你的研究助理 —— 帮你读，也帮你管。**
 
-Marginalia 把 Claude Code 嵌进 macOS 阅读器里，它同时扮演两个角色：
+Marginalia 把 Claude Code / OpenAI Codex 接进 macOS 阅读器，让当前选择的
+AI 助手同时扮演两个角色：
 
-- 📖 **阅读伙伴** — Claude 默认就知道你在读哪篇论文、刚刚划选的段落、画过的高亮、过往的对话。
+- 📖 **阅读伙伴** — AI 默认就知道你在读哪篇论文、刚刚划选的段落、画过的高亮、过往的对话。
   直接问「这段公式怎么理解」「§3 总结一下」「这个 claim 之前有人做过吗」——
   **零复制粘贴、零上下文重述**。
-- 📚 **文献库管家** — 一个 `Ask Claude` 标签页让 Claude 看到**整个文献库**。
+- 📚 **文献库管家** — Library chat 让 AI 看到**整个文献库**。
   问「我之前哪篇论文用过 contrastive loss？」「对比这三篇 diffusion 方法的区别」
-  「找出所有讨论 MoE 的论文」—— Claude 用自带的 `Read` / `Glob` / `Grep` 在
+  「找出所有讨论 MoE 的论文」—— AI 助手用自带工具在
   你的本地文献库 + MinerU 解析出的全文里搜，无需 MCP server、无需自定义工具。
-- 🖍 **批注本地化** — 7 色高亮 + 行内备注、每篇论文独立 Claude 会话历史、
+- 🖍 **批注本地化** — 7 色高亮 + 行内备注、每篇论文独立 AI 会话历史、
   一键 zip 备份。**文件全在本地磁盘**，不上云、不锁定。
 
-[**⬇ 下载 v0.6.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+[**⬇ 下载 v0.8.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+
+---
+
+## 🆕 News — v0.8.0（2026-07-15）
+
+新增 **Claude Code / OpenAI Codex 双聊天后端**，并改进文献库排序与
+HuggingFace Trending 日期体验。
+[完整 release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.8.0)
+
+- 🤖 **双后端切换**：Settings → Chat backend 全局选择 Claude 或 Codex，
+  同时作用于单篇论文聊天和 Library chat；可单独指定 Codex 模型。
+- 🧰 **Codex 原生流式 UI**：`codex exec --json` 的回答、reasoning、命令、
+  文件修改、MCP 调用和 web search 都显示在现有聊天界面，支持停止生成。
+- 🕘 **Codex 历史完整接入**：支持 thread 续接、⌛ 历史列表、🔍 跨会话搜索，
+  直接读取 `~/.codex/sessions`；Claude/Codex 会话互不串线。
+- 📄 **论文上下文自动注入**：每篇工作目录安装 `AGENTS.md`，论文元信息、
+  当前 PDF 选区与全文位置自动进入 Codex prompt，体验与 Claude 保持一致。
+- 📚 **Library 双排序**：可选“加入时间”或“发布时间”倒序并记住选择；新导入
+  arXiv/HF 论文保存精确发布日期，旧 arXiv 论文可从 id 推断年月。
+- 🤗 **Trending 日期修复**：每次打开默认当天；日期不能超过今天，到今天后
+  下一天按钮自动禁用，Weekly / Monthly 请求也不会越过当天。
 
 ---
 
@@ -131,8 +153,9 @@ macOS 原生 **PDFKit 渲染器**成为默认，附带完整标注层。
 
 ## 简介
 
-**Marginalia** 是一款 macOS 桌面应用——左边读 PDF 论文，右边嵌入了真·Claude Code 终端。
-你在 PDF 上划选的文字、论文全文、每篇论文的 Claude 对话历史，会自动注入到 Claude 的上下文里。
+**Marginalia** 是一款 macOS 桌面应用——左边读 PDF 论文，右边运行真正的
+Claude Code 或 OpenAI Codex。你在 PDF 上划选的文字、论文全文和每篇论文的
+对话历史，会自动注入当前 AI 的上下文里。
 不需要复制粘贴、不需要切换窗口、不需要重新讲一遍上下文。
 
 名字来自学术传统中**写在书页边缘的批注**（marginalia）——我们把这件事自动化、规模化，然后接进 AI 对话。
@@ -147,13 +170,14 @@ macOS 原生 **PDFKit 渲染器**成为默认，附带完整标注层。
 - 按文件夹组织（V2A、video、…），可嵌套展开
 - 一键导入：本地 PDF / arXiv ID / PDF URL / BibTeX 批量粘贴
 - MinerU 解析状态实时显示
+- 可按**加入时间**或**论文发布时间**倒序排列
 - 右键论文：归档 / 重命名 / 删除
 
 ### 发现 — HuggingFace Daily Papers
 ![Trending](screenshots/02-trending.png)
 
 - **Daily / Weekly / Monthly** 范围切换，**Top / Hot / Newest** 排序
-- ◀ ▶ 翻看任意一天的 daily papers
+- ◀ ▶ 翻看今天及任意历史日期的 daily papers（禁止未来日期）
 - 提交人头像（点跳 HF 主页）、💬 加入讨论按钮（深链到 paper 评论页）、
   缩略图点击放大 lightbox、AI 关键词点击过滤
 - **按天共享缓存**：跑完 Monthly 切到 Weekly / Daily 0 网络请求；后台
@@ -162,21 +186,22 @@ macOS 原生 **PDFKit 渲染器**成为默认，附带完整标注层。
   界面不卡）
 - 设置里可填可选的 **HuggingFace token** 进 polite pool 避开 Monthly 限流
 
-### 阅读 — PDF + Claude Code 并排
+### 阅读 — PDF + AI 助手并排
 ![阅读视图](screenshots/03-reader.png)
 
 - 左边连续滚动 PDF，支持双指捏合缩放、文字选区高亮持久化
-- 右边嵌入真正的 Claude Code（不是 API 套壳）
-- Claude 自动看到你在读哪篇、选了哪段
+- 右边运行真正的 Claude Code 或 `codex exec`（不是 API 套壳）
+- 当前 AI 自动看到你在读哪篇、选了哪段
 - **Preview 面板**：渲染 markdown + KaTeX 公式（终端里看不到的，这里能看）
-- `+ 新会话` / `历史` 按钮管理每篇论文的多个 Claude 对话
+- `+ 新会话` / `历史` / `搜索` 管理每篇论文的多个 Claude 或 Codex 对话
 
 ---
 
 ## 功能清单
 
-- ✅ **三栏阅读器**：文件夹侧栏 · PDF 查看器 · Claude Code 终端
-- ✅ **文献库**：SQLite 后端，支持文件夹、归档、最近阅读、临时预览（点搜索结果不入库）
+- ✅ **三栏阅读器**：文件夹侧栏 · PDF 查看器 · Claude Code / Codex 聊天
+- ✅ **文献库**：SQLite 后端，支持文件夹、归档、最近阅读、临时预览，以及
+  加入时间 / 发布时间双排序
 - ✅ **多来源导入**：
   - 本地 PDF 拖入
   - arXiv ID / URL 一键导入
@@ -186,12 +211,14 @@ macOS 原生 **PDFKit 渲染器**成为默认，附带完整标注层。
     三选一搜索，结果按 query 缓存切换标签页秒出
   - 🤗 HuggingFace Daily Papers（Daily / Weekly / Monthly + 多种排序）
 - ✅ **PDF 查看器**：连续滚动 · 双指捏合缩放（WebKit 手势）· 页面虚拟化（开 100 页论文不爆内存）· 文字选区**持久高亮**（点别处也不消失）
-- ✅ **每论文独立 Claude 会话**：`claude -c` 自动续上次对话，`+ 新会话` 开新，`历史 ▾` 恢复任意历史会话并看完整 transcript
-- ✅ **Markdown + KaTeX preview pane**：Claude 回复的公式实时渲染，不再是 `$$\sum$$` 字面字符
+- ✅ **每论文独立 AI 会话**：Claude / Codex 都支持续接、开新会话、历史恢复
+  与跨会话搜索
+- ✅ **Markdown + KaTeX preview pane**：AI 回复的公式实时渲染，不再是 `$$\sum$$` 字面字符
 - ✅ **MinerU 集成**（可选）：云端解析 PDF 为结构化 markdown（LaTeX 公式 + 真表格 + 抽取图表），后台跑不阻塞
-- ✅ **选区 → Claude 自动注入**：PDF 上划选 → `current_selection.md` 写文件 → UserPromptSubmit hook 注入到下条 prompt → Claude 自然知道你在问哪段
-- ✅ **导出 / 导入文献库**：一键打包成 zip（含 PDF、MinerU 结果、Claude jsonl），换机器或备份用
-- ✅ **设置面板**：MinerU / Semantic Scholar / HuggingFace API key、Claude 终端
+- ✅ **选区 → AI 自动注入**：PDF 上划选后，下一条 Claude / Codex prompt
+  自动带上当前论文与选区上下文
+- ✅ **导出 / 导入文献库**：一键打包成 zip（含 PDF、MinerU 结果和元数据），换机器或备份用
+- ✅ **设置面板**：Chat backend / Codex model、MinerU / Semantic Scholar / HuggingFace API key、Claude 终端
   主题（6 个预设）、PDF 渲染清晰度、PDF 渲染模式（现代/兼容）、手动代理设置、
   网络诊断（卡片网格 + 状态点）、备份恢复
 - ✅ **应用内更新检查**：启动自动检测新版本，header 红色徽章 + Settings 里
@@ -202,7 +229,9 @@ macOS 原生 **PDFKit 渲染器**成为默认，附带完整标注层。
 ## 系统要求
 
 - **macOS**（Apple Silicon 或 Intel 都可）
-- **Claude Code CLI** 已装并在 `PATH`：参见 [docs.claude.com/claude-code](https://docs.claude.com/claude-code)
+- 以下 CLI 至少安装并登录一个：
+  - **Claude Code CLI**（默认）：[docs.claude.com/claude-code](https://docs.claude.com/claude-code)
+  - **OpenAI Codex CLI**：安装后先运行 `codex login`
 - （可选）MinerU API key — 注册 [mineru.net](https://mineru.net/) 拿
 - （可选）Semantic Scholar API key — 申请 [semanticscholar.org/product/api](https://www.semanticscholar.org/product/api#api-key-form)
 
@@ -238,6 +267,7 @@ xattr -dr com.apple.quarantine /Applications/Marginalia.app
 ### 4. 配置
 
 启动后右上角 ⚙ 打开设置 →
+- 在 **Chat backend** 选择 Claude 或 Codex（使用 Codex 前先 `codex login`）
 - （推荐）粘贴 MinerU API key + 勾"导入论文时自动用 MinerU 解析"
 - （推荐）粘贴 Semantic Scholar API key（避开匿名限流）
 - 关闭设置 → 可以用了
@@ -247,7 +277,8 @@ xattr -dr com.apple.quarantine /Applications/Marginalia.app
 ## 一些"暗坑"提醒
 
 - **数据存在 `~/.alphaxiv++/`**（历史遗留名，下个大版本迁移到 `~/.marginalia/`）—— 想备份就备份这个目录，或在设置里点"导出文献库"
-- **Claude 会话**存在 `~/.claude/projects/<encoded-cwd>/*.jsonl`，由 Claude Code 自己管，跟应用同步走
+- **对话历史**由 CLI 自己管理：Claude 在 `~/.claude/projects/`，Codex 在
+  `~/.codex/sessions/`
 - **第一次解析**：导论文后 MinerU 后台跑 30 秒到几分钟，不阻塞，右下角 toast 报进度
 
 ---
@@ -255,8 +286,8 @@ xattr -dr com.apple.quarantine /Applications/Marginalia.app
 ## 校验下载
 
 ```bash
-shasum -a 256 Marginalia_0.6.0_universal.dmg
-# 期望值：00bbbd02570971f1886bb140a5cddcfbaf0e52655f8fcaae8bc9a1619b204c9f
+shasum -a 256 Marginalia_0.8.0_universal.dmg
+# 期望值：12caef03064f80de2e929707db08b1278a76830d76e9b36561276165f2d89923
 ```
 
 ---
