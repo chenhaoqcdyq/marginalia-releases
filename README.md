@@ -15,7 +15,26 @@ AI 助手同时扮演两个角色：
 - 🖍 **批注本地化** — 7 色高亮 + 行内备注、每篇论文独立 AI 会话历史、
   一键 zip 备份。**文件全在本地磁盘**，不上云、不锁定。
 
-[**⬇ 下载 v0.8.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+[**⬇ 下载 v0.8.1**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+
+---
+
+## 🆕 News — v0.8.1（2026-07-20）
+
+Claude 与 Codex 现在可以在同一个 Marginalia 窗口里**同时存在、同时运行**，
+并修复新建 Agent 卡顿和工具卡片顺序错误。
+[完整 release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.8.1)
+
+- 🤖 **每个标签独立选择 Agent**：`＋` 使用 Settings 中的默认后端，右侧小箭头
+  可明确选择 Claude 或 Codex，不再需要为了新对话切换全局后端。
+- 🟡 **后台持续运行**：切到另一个聊天标签、My Library、Search arXiv 或
+  Trending 都不会终止任务。Ask Claude 右侧黄点表示运行中，完成后变绿。
+- ⚡ **新建对话更快**：提示词建议立即出现；历史 prompt 扫描使用请求合并、
+  前后端缓存和后台阻塞线程；隐藏标签页减少无意义渲染。
+- 🧩 **文字/工具严格按事件顺序穿插**：工具卡在实际调用位置出现，完成结果
+  回填原卡片，不再把所有工具堆到回答正文上方。
+- 🧵 **Claude/Codex 会话互相隔离**：每个标签固定自己的 backend 和 session，
+  两种 Agent 可以同时流式输出、分别恢复历史。
 
 ---
 
@@ -192,8 +211,10 @@ Claude Code 或 OpenAI Codex。你在 PDF 上划选的文字、论文全文和�
 - 左边连续滚动 PDF，支持双指捏合缩放、文字选区高亮持久化
 - 右边运行真正的 Claude Code 或 `codex exec`（不是 API 套壳）
 - 当前 AI 自动看到你在读哪篇、选了哪段
-- **Preview 面板**：渲染 markdown + KaTeX 公式（终端里看不到的，这里能看）
-- `+ 新会话` / `历史` / `搜索` 管理每篇论文的多个 Claude 或 Codex 对话
+- `＋` 右侧小箭头可为每个标签独立选择 Claude 或 Codex，二者可同时工作
+- 回答文字、reasoning、命令、搜索和其他工具卡片按实际时间顺序穿插显示
+- 切换聊天标签或返回文献库后 Agent 保持后台运行；黄点运行中、绿点已完成
+- `历史` / `搜索` 管理每篇论文的多个 Claude 或 Codex 对话
 
 ---
 
@@ -212,13 +233,15 @@ Claude Code 或 OpenAI Codex。你在 PDF 上划选的文字、论文全文和�
   - 🤗 HuggingFace Daily Papers（Daily / Weekly / Monthly + 多种排序）
 - ✅ **PDF 查看器**：连续滚动 · 双指捏合缩放（WebKit 手势）· 页面虚拟化（开 100 页论文不爆内存）· 文字选区**持久高亮**（点别处也不消失）
 - ✅ **每论文独立 AI 会话**：Claude / Codex 都支持续接、开新会话、历史恢复
-  与跨会话搜索
+  与跨会话搜索；不同标签可固定不同 Agent 并在后台并行运行
+- ✅ **有序流式回答**：Markdown 文字、reasoning 和工具卡片按 Claude content
+  block / Codex item 的事件顺序穿插，工具结果回填原位置
 - ✅ **Markdown + KaTeX preview pane**：AI 回复的公式实时渲染，不再是 `$$\sum$$` 字面字符
 - ✅ **MinerU 集成**（可选）：云端解析 PDF 为结构化 markdown（LaTeX 公式 + 真表格 + 抽取图表），后台跑不阻塞
 - ✅ **选区 → AI 自动注入**：PDF 上划选后，下一条 Claude / Codex prompt
   自动带上当前论文与选区上下文
 - ✅ **导出 / 导入文献库**：一键打包成 zip（含 PDF、MinerU 结果和元数据），换机器或备份用
-- ✅ **设置面板**：Chat backend / Codex model、MinerU / Semantic Scholar / HuggingFace API key、Claude 终端
+- ✅ **设置面板**：默认 Chat backend / Codex model、MinerU / Semantic Scholar / HuggingFace API key、Claude 终端
   主题（6 个预设）、PDF 渲染清晰度、PDF 渲染模式（现代/兼容）、手动代理设置、
   网络诊断（卡片网格 + 状态点）、备份恢复
 - ✅ **应用内更新检查**：启动自动检测新版本，header 红色徽章 + Settings 里
@@ -267,7 +290,8 @@ xattr -dr com.apple.quarantine /Applications/Marginalia.app
 ### 4. 配置
 
 启动后右上角 ⚙ 打开设置 →
-- 在 **Chat backend** 选择 Claude 或 Codex（使用 Codex 前先 `codex login`）
+- 在 **Default chat backend** 选择新标签默认使用 Claude 或 Codex；也可随时从
+  `＋` 右侧箭头为单个标签选择（使用 Codex 前先 `codex login`）
 - （推荐）粘贴 MinerU API key + 勾"导入论文时自动用 MinerU 解析"
 - （推荐）粘贴 Semantic Scholar API key（避开匿名限流）
 - 关闭设置 → 可以用了
@@ -286,8 +310,8 @@ xattr -dr com.apple.quarantine /Applications/Marginalia.app
 ## 校验下载
 
 ```bash
-shasum -a 256 Marginalia_0.8.0_universal.dmg
-# 期望值：12caef03064f80de2e929707db08b1278a76830d76e9b36561276165f2d89923
+shasum -a 256 Marginalia_0.8.1_universal.dmg
+# 期望值：3441ab158a0567e6ea505bb464ce7bc63a7ebe8d00f672529e391f46179df036
 ```
 
 ---

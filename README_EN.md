@@ -18,7 +18,31 @@ the selected agent plays two roles at the same time:
   AI session history, one-click zip backup. **Everything lives on your
   disk**, not a cloud silo.
 
-[**⬇ Download v0.8.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+[**⬇ Download v0.8.1**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+
+---
+
+## 🆕 News — v0.8.1 (2026-07-20)
+
+Claude and Codex can now **coexist and run concurrently** in one Marginalia
+window. This release also removes the pause when creating an agent and fixes
+tool cards being grouped above all assistant text.
+[Full release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.8.1)
+
+- 🤖 **Choose an agent per tab**: `＋` uses the default configured in Settings;
+  its small arrow explicitly creates a Claude or Codex tab. No global switch is
+  required before starting a conversation.
+- 🟡 **Agents keep running in the background** when you switch chat tabs, open
+  My Library, search arXiv, or browse Trending. A yellow dot means running and
+  turns green when background work completes.
+- ⚡ **Faster agent creation**: prompt suggestions appear immediately; prompt
+  history uses request coalescing, frontend/backend caches, and a blocking worker;
+  hidden chat panes avoid unnecessary rerenders.
+- 🧩 **Text and tool cards follow event order**: a tool card stays where it was
+  first invoked and receives its result in place instead of being moved above
+  the entire answer.
+- 🧵 **Isolated Claude/Codex sessions**: every tab pins its backend and session,
+  so both agents can stream concurrently and resume their own histories.
 
 ---
 
@@ -233,8 +257,11 @@ The name nods to the scholarly tradition of writing notes **in the margins of a 
 - Continuous-scroll PDF with pinch-to-zoom and persistent text-selection highlight
 - Real Claude Code or `codex exec` on the right (not an API wrapper)
 - The active agent sees which paper you're reading and what you've selected
-- **Preview panel**: renders markdown + KaTeX formulas (which the terminal can't)
-- `+ New` / `History` / `Search` manage multiple Claude or Codex conversations
+- Use the arrow beside `＋` to choose Claude or Codex independently for each tab
+- Assistant text, reasoning, commands, searches, and tool cards follow event order
+- Agents keep working after you switch chat tabs or return to the Library;
+  yellow means running and green means completed in the background
+- `History` / `Search` manage multiple Claude or Codex conversations
 
 ---
 
@@ -253,13 +280,16 @@ The name nods to the scholarly tradition of writing notes **in the margins of a 
   - 🤗 HuggingFace Daily Papers (Daily / Weekly / Monthly + multiple sorts)
 - ✅ **PDF viewer**: continuous scroll · pinch-to-zoom (WebKit gestures) · page virtualization (100-page papers don't blow up memory) · **persistent text-selection highlight** (CSS Custom Highlight API — stays visible after you click Claude)
 - ✅ **Per-paper AI sessions**: Claude and Codex both support resume, new sessions,
-  history restore, and cross-session search
+  history restore, and cross-session search; tabs can pin different agents and
+  continue running in parallel
+- ✅ **Ordered streaming output**: Markdown text, reasoning, and tool cards follow
+  Claude content-block / Codex item event order, with tool results filled in place
 - ✅ **Markdown + KaTeX preview pane**: renders formulas in-place, instead of you reading `$$\sum$$` literally
 - ✅ **MinerU integration** (optional, opt-in): cloud-parses PDFs into structured markdown with LaTeX formulas + extracted figures, runs in background
 - ✅ **Selection → AI auto-injection**: highlight on PDF → the next Claude or Codex
   prompt automatically receives the current paper and selection context
 - ✅ **Library export / import**: one-button .zip backup including PDFs, MinerU output, and metadata
-- ✅ **Settings dialog**: chat backend / Codex model, API keys (MinerU / Semantic Scholar / HuggingFace),
+- ✅ **Settings dialog**: default chat backend / Codex model, API keys (MinerU / Semantic Scholar / HuggingFace),
   Claude pane theme (6 presets), PDF render sharpness, PDF render mode
   (modern / legacy compat), manual proxy override, network diagnostics
   (card grid with status dots), backup/restore
@@ -311,7 +341,8 @@ Then double-click as normal.
 ### 4. Configure
 
 Launch the app → click ⚙ at top-right →
-- Choose Claude or Codex under **Chat backend** (`codex login` first for Codex)
+- Choose the **Default chat backend** for new tabs, or use the arrow beside `＋`
+  to choose per tab (`codex login` first for Codex)
 - (recommended) Paste your MinerU API key + tick "Enable MinerU auto-parse on import"
 - (recommended) Paste your Semantic Scholar API key (avoids anonymous rate limits)
 - Close settings — you're set.
@@ -330,9 +361,8 @@ Launch the app → click ⚙ at top-right →
 ## Verify download
 
 ```bash
-shasum -a 256 Marginalia_0.8.0_universal.dmg
-# expected:
-# 12caef03064f80de2e929707db08b1278a76830d76e9b36561276165f2d89923
+shasum -a 256 Marginalia_0.8.1_universal.dmg
+# expected: 3441ab158a0567e6ea505bb464ce7bc63a7ebe8d00f672529e391f46179df036
 ```
 
 ---
