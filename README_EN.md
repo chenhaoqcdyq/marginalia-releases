@@ -18,7 +18,34 @@ the selected agent plays two roles at the same time:
   AI session history, one-click zip backup. **Everything lives on your
   disk**, not a cloud silo.
 
-[**⬇ Download v0.8.1**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+[**⬇ Download v0.9.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+
+---
+
+## 🆕 News — v0.9.0 (2026-07-21)
+
+Adds a **native long-term Memory Core**, an opt-in **user Knowledge Profile**,
+and working network access for Codex's bundled literature-search skills.
+[Full release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.9.0)
+
+- 🧠 **Shared Claude/Codex memory**: approved preferences, facts, decisions,
+  corrections, and workflows persist across agents and sessions. Unreviewed
+  candidates never enter prompts.
+- 🔎 **Optional knowledge profile**: L0–L4 concept mastery calibrates paper
+  explanations—skip familiar basics, briefly refresh partial knowledge, and
+  bridge intuition and prerequisites for unfamiliar concepts.
+- 🛡 **Off by default**: upgrading does not change normal chat behavior.
+  Disabling the feature stops capture, retrieval, and injection immediately and
+  clears derived context files.
+- 🧾 **Reviewable controls**: manually add concepts or review candidates from
+  explicit statements such as “I know X” / “I don't understand Y”; edit,
+  approve, reject, archive, restore, or delete every item.
+- 🌐 **Codex literature-search networking**: arXiv, OpenAlex, Semantic Scholar,
+  and Hugging Face Daily skills can reach public APIs while filesystem access
+  remains bounded by the `workspace-write` sandbox.
+- 💾 **Sync and backup**: Memory and Knowledge Profile data follow libSQL sync
+  and zip export/import; old backups remain compatible and restored knowledge
+  profiles stay disabled until explicitly enabled.
 
 ---
 

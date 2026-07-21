@@ -15,7 +15,28 @@ AI 助手同时扮演两个角色：
 - 🖍 **批注本地化** — 7 色高亮 + 行内备注、每篇论文独立 AI 会话历史、
   一键 zip 备份。**文件全在本地磁盘**，不上云、不锁定。
 
-[**⬇ 下载 v0.8.1**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+[**⬇ 下载 v0.9.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+
+---
+
+## 🆕 News — v0.9.0（2026-07-21）
+
+新增**原生长期记忆**和默认关闭的**用户知识画像**，同时修复 Codex 内置论文
+搜索 skill 因沙箱禁止联网而无法访问公开 API 的问题。
+[完整 release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.9.0)
+
+- 🧠 **Claude / Codex 共用 Memory Core**：经过用户批准的偏好、事实、决策、
+  纠错和工作流跨 Agent、跨会话保留；候选未经审核绝不会进入 prompt。
+- 🔎 **可选知识画像**：用 L0–L4 表示概念掌握程度；介绍论文时，熟悉内容简写、
+  部分掌握内容先复习、陌生内容先补直觉和先修知识。
+- 🛡 **默认关闭、随时退出**：知识画像升级后保持关闭；关闭立即停止捕获、检索
+  和注入，并清理派生上下文。原始聊天 JSONL 和敏感凭证不会进入画像。
+- 🧾 **完整审核 UI**：可手动添加，也可审核 `我熟悉 X / 我不懂 Y` 产生的候选；
+  支持编辑、批准、拒绝、归档、恢复、删除、来源证据和置信度。
+- 🌐 **Codex 论文搜索联网**：在保持 `workspace-write` 文件边界的同时开放出站
+  网络，arXiv / OpenAlex / Semantic Scholar / HF Daily skills 可正常查询。
+- 💾 **同步与备份**：Memory 和 Knowledge Profile 进入 libSQL 云同步与 zip
+  备份；旧备份仍可导入，知识画像恢复后仍默认关闭。
 
 ---
 
