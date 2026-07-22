@@ -18,7 +18,26 @@ the selected agent plays two roles at the same time:
   AI session history, one-click zip backup. **Everything lives on your
   disk**, not a cloud silo.
 
-[**⬇ Download v0.9.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+[**⬇ Download v0.9.1**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [中文 README](README.md)
+
+---
+
+## 🆕 News — v0.9.1 (2026-07-22)
+
+Fixes Claude responses being rendered twice when a message contains thinking or
+tool blocks, and adds searchable, synced, backup-safe notes to My Library.
+[Full release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.9.1)
+
+- 🔁 **Correct Claude stream reconciliation**: complete `assistant` snapshots
+  bind to their real SSE block index and replace streamed tokens in place.
+- 🧵 **Listener and send race guards**: stale overlapping listeners cannot
+  consume tokens twice, and rapid submit events cannot launch duplicate agents.
+- 📝 **Per-paper Library notes**: a visible note column opens a multiline editor
+  with clear and Cmd/Ctrl+Enter save actions; the context menu provides the same entry.
+- 🔍 **Searchable notes**: Library search now covers titles, authors, abstracts,
+  and user notes.
+- ☁️ **Sync and backup**: migration v8 stores notes in `papers.note`; they follow
+  existing libSQL sync and zip export/import while old backups remain compatible.
 
 ---
 
@@ -388,8 +407,8 @@ Launch the app → click ⚙ at top-right →
 ## Verify download
 
 ```bash
-shasum -a 256 Marginalia_0.8.1_universal.dmg
-# expected: 3441ab158a0567e6ea505bb464ce7bc63a7ebe8d00f672529e391f46179df036
+shasum -a 256 Marginalia_0.9.1_universal.dmg
+# expected: 5ec5004c399e63564427ab5e03a8728d96cbb7a29822f9d8a1d0131f156f7c2a
 ```
 
 ---
