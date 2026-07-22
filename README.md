@@ -15,7 +15,25 @@ AI 助手同时扮演两个角色：
 - 🖍 **批注本地化** — 7 色高亮 + 行内备注、每篇论文独立 AI 会话历史、
   一键 zip 备份。**文件全在本地磁盘**，不上云、不锁定。
 
-[**⬇ 下载 v0.9.0**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+[**⬇ 下载 v0.9.1**](https://github.com/chenhaoqcdyq/marginalia-releases/releases/latest) ·  macOS · Apple Silicon + Intel · [English README](README_EN.md)
+
+---
+
+## 🆕 News — v0.9.1（2026-07-22）
+
+修复 Claude 在包含 thinking / tool block 时可能把同一回答显示两遍的问题，
+并为 My Library 增加可搜索、可同步、可备份的自定义论文备注。
+[完整 release notes →](https://github.com/chenhaoqcdyq/marginalia-releases/releases/tag/v0.9.1)
+
+- 🔁 **Claude 流式去重**：完整 `assistant` 快照绑定到真实 SSE block index，
+  覆盖已经生成的 token，而不是创建第二份正文。
+- 🧵 **监听与发送竞态保护**：过期的重叠监听不会再次消费 token；快速双击或
+  Enter 连发不会启动两条相同 Agent 流。
+- 📝 **My Library 论文备注**：表格新增备注列，支持多行编辑、清空和
+  `⌘/Ctrl + Enter` 保存；也可从论文右键菜单进入。
+- 🔍 **备注可搜索**：文献库搜索同时匹配标题、作者、摘要和备注。
+- ☁️ **同步与备份**：备注通过数据库 v8 迁移进入 `papers.note`，沿用 libSQL
+  云同步并进入 zip 导出/恢复；旧备份保持兼容。
 
 ---
 
@@ -331,8 +349,8 @@ xattr -dr com.apple.quarantine /Applications/Marginalia.app
 ## 校验下载
 
 ```bash
-shasum -a 256 Marginalia_0.8.1_universal.dmg
-# 期望值：3441ab158a0567e6ea505bb464ce7bc63a7ebe8d00f672529e391f46179df036
+shasum -a 256 Marginalia_0.9.1_universal.dmg
+# 期望值：5ec5004c399e63564427ab5e03a8728d96cbb7a29822f9d8a1d0131f156f7c2a
 ```
 
 ---
